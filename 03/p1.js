@@ -12,7 +12,6 @@ const testRaw2 = `#####
 
 const test = testRaw2.split('\n').map(x => x.split(''))
 import { readFileSync } from 'node:fs'
-
 const rawInput = readFileSync('./input.txt', 'utf8')
 const input = rawInput.split("\n").map(x=>x.split(""))
 
