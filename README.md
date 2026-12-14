@@ -8,21 +8,29 @@ All of my solutions (and written reflections below) are hand-crafted, without th
 
 ## --- Day 1: Dusty Shed ---
 
+We are given a list of numeric IDs and are tasked with finding (part one) the three most, and (part two) the three least, commonly-listed elements. Not much to see here.
+
 - [x] Part 1
 - [x] Part 2
 
 ## --- Day 2: Fulminating Farmland ---
+
+We are given a list of instructions (characters from "roygbv") to a robot who moves through an endlessly-repeating string of "roygbv". Each instruction causes it to move to the next available character of that type in the repeating pattern. 
+
+For part one, we need to know how far the robot travels after executing a given list of instructions.
+
+For part two, the instructions are allowed to be re-ordered, and we want to find the way of ordering them so as to maximize the distance travelled. This amounts to a mildly ugly arithmetic problem.
 
 - [x] Part 1
 - [x] Part 2
 
 ## --- Day 3: Foggy Forest ---
 
-We are given a list of square grids, each consisting of "." and "#" elements. We are tasked with counting the number of squares in each grid.
+We are given a list of square grids, each consisting of "." and "#" elements. We are tasked with counting the number of **squares** in each grid.
 
-In part one, "squares" means what you would expect: sets of four coordinates, each containing a "#", where the top two share a row, and the bottom two share a row, and the left and right pairs share a column.
+In part one, **squares** means what you would expect: sets of four coordinates, each containing a "#", where the top two share a row, and the bottom two share a row, and the left and right pairs share a column.
 
-In part two, the definition is enlarged to include "rotated squares", so we need to represent rotating a 2d vector through 90 degrees.
+In part two, the definition is enlarged to include *rotated* **squares**, so we need to represent rotating a 2d vector through 90 degrees, in order to check whether each vertex of each potential square is included. (As long as we iterate through row by row, and then column by column, we will only count each potential square once, using its uppermost-then-leftmost corner as its "anchor" point).
 
 - [x] Part 1
 - [x] Part 2
@@ -35,7 +43,7 @@ We want to find (part one), for each instruction, the shortest string that, when
 
 We solve with this modular arithemetic. We iterate through possible candidate solution lengths, n, until we hit the winner; for each one, we test each known character in the target string against all other characters at position equivalent modulo n to that character. This lets us discard invalid candidates.
 
-For part two, we need to find the "best" way to re-order the characters in each string and determine what "score" it produces, according to the rule that moving from one character to another in the string accumulates value equivalent to its distance from the character in the list ["r","o","y","g","b","v"], including wrapping. This amounts to a mildly ugly arithmetic problem.
+For part two, we simply concatenate all the instructions into a single long instruction.
 
 - [x] Part 1
 - [x] Part 2
