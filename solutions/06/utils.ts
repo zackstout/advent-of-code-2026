@@ -18,4 +18,4 @@ const parseInput = (rawInput: string) => {
   return lookup
 }
 
-export {parseInput}
+export { parseInput }

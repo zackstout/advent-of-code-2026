@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pipes</title>
+    <style>
+      body {
+        font-family: Helvetica;
+        font-size: 40px;
+        letter-spacing: 0px;
+        line-height: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="table"></div>
+    <script>
+      const table = `F7F-.....7
+|||F..|L..
+..||FJL-..
+...LJF-..J
+L..7#L..-7
+F..JF-.F7|
+|F7#L..|||
+|||F...JLJ
+||||..---7
+LJLJL----J`.split('\n')
+
+      const container = document.getElementById('table')
+      table.forEach(line => {
+        const div = document.createElement('div')
+        div.classList.add('row')
+        container.appendChild(div)
+        line.split('').forEach(char => {
+          const span = document.createElement('span')
+          div.appendChild(span)
+          span.innerHTML = char
+            .replace('F', '╆')
+            .replace('L', '╄')
+            .replace('J', '╃')
+            .replace('7', '╅')
+            .replace('|', '╂')
+            .replace('-', '┿')
+            .replace('.', '┼')
+            .replace('#', '╪')
+          span.classList.add('cell')
+        })
+      })
+    </script>
+  </body>
+</html>

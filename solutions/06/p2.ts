@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { parseInput } from './utils'
-import { Point } from '../utils'
+import { Point, manhattan } from '../utils'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -27,9 +27,6 @@ const getDistance = (a: string, b: string, atlas: Map<string, Set<string>>) => {
   }
 }
 
-const manhattan = (p1: Point, p2: Point) =>
-  Math.abs(p2.x - p1.x) + Math.abs(p2.y - p1.y)
-
 const getCandidates = (dist: number, pt: Point) => {
   const solns: string[] = []
   for (let i = -dist; i <= dist; i++) {
@@ -41,10 +38,6 @@ const getCandidates = (dist: number, pt: Point) => {
     }
   }
 
-  // if (solns.length === 0) {
-  //   console.log('what???')
-  // }
-  // Ahhh, we need new Set(solns), not new Set(...solns)!!!!
   return new Set(solns)
 }
 
@@ -56,10 +49,7 @@ const solve = (input: string) => {
   known.set('2', { x: 29, y: 59 })
   known.set('3', { x: 56, y: 35 })
 
-  let its = 0
-  outer: while (!known.has('2026') && its < 2) {
-    // console.log('iter', its, known.size, [...known.keys()])
-    its++
+  outer: while (!known.has('2026')) {
     // Keep adding new known points based on existing points
     inner1: for (const pt of [...atlas.keys()]) {
       if (known.has(pt)) {

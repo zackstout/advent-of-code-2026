@@ -7,8 +7,11 @@ const getFreqs = (list: any[]) => {
 }
 
 type Point = {
-    x:number;
-    y:number;
+  x: number
+  y: number
 }
 
-export { getFreqs,Point }
+const manhattan = (p1: Point, p2: Point) =>
+  Math.abs(p2.x - p1.x) + Math.abs(p2.y - p1.y)
+
+export { getFreqs, Point, manhattan }
