@@ -41,6 +41,7 @@ const solve = nums => {
     .sort((a, b) => b[1] - a[1])
     .map(x => x[0])
     .map(Number)
+    // get three most common
     .filter((x, i) => i <= 2)
     .reduce((a, v) => a * v, 1)
 }
