@@ -13,6 +13,13 @@ const parseInput = (rawInput: string) => {
   return rawInput.split('\n')
 }
 
+// We know answer is at least as large as total number of unique chars in the string.
+// So we can start there, and then for each integer N, ask:
+// For each known character in the string, is there anything that invalidates it?
+
+// In other words, at all other positions N away from this one, is there either that same character or a "?"?
+// if answer is no at any point, that N is invalid, and we move on.
+
 const getMinimumSequenceLength = (line: string) => {
   let n = 1
 
