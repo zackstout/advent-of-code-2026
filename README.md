@@ -1,16 +1,14 @@
 # Advent of Code 2026
 
-Advent of Code[]
-
 [Advent of Code](https://www.adventofcode.com) is a yearly set of increasingly challenging DSA-flavored problems. It is very fun and I look forward to it every year.
 
 All of my solutions (and written reflections below) are hand-crafted, without the use of AI-generative tools. However, I do sometimes use these tools to help me understand unfamiliar algorithms.
 
-## --- Day 1: Dusty Shed ---
+##  Day 1: Dusty Shed 
 
 ### Problem
 
-We are given a list of numeric IDs and are tasked with finding (part one) the three most, and (part two) the three least, commonly-listed elements.
+We are given a list of numeric IDs and are tasked with finding (**Part 1**) the three most, and (**Part 2**) the three least, commonly-listed elements.
 
 ### Approach
 
@@ -29,22 +27,21 @@ Not much to see here. We apply a frequency count to the list and voila.
 ...
 ```
 
-## --- Day 2: Fulminating Farmland ---
-
+##  Day 2: Fulminating Farmland 
 
 ### Problem
 
 We are given a list of instructions (characters from "roygbv") to a robot who moves through an endlessly-repeating string of "roygbv". Each instruction causes it to move to the next available character of that type in the repeating pattern.
 
-Part 1 asks how far the robot travels after executing a given list of instructions.
+**Part 1**: determine how far the robot travels after executing a given list of instructions.
 
-Part 2 allows each instruction to be re-ordered, and we want to find the way of ordering them so as to maximize the distance travelled.
+**Part 2**: allow each instruction to be re-ordered, and we want to find the way of ordering them so as to maximize the distance travelled.
 
 ### Approach
 
-Part 1 is a simple simulation.
+**Part 1** is a simple simulation.
 
-Part 2 amounts to a mildly ugly arithmetic problem.
+**Part 2** amounts to a mildly ugly arithmetic problem.
 
 ### Sample Input
 
@@ -52,20 +49,19 @@ Part 2 amounts to a mildly ugly arithmetic problem.
 ooybrovvorvbvrvbobbybov...
 ```
 
-## --- Day 3: Foggy Forest ---
-
+##  Day 3: Foggy Forest 
 
 ### Problem
 
 We are given a list of square grids, each consisting of "." and "#" elements. We are tasked with counting the number of **squares** in each grid.
 
-In Part 1, **squares** means what you would expect: sets of four coordinates, each containing a "#", where the top two share a row, and the bottom two share a row, and the left and right pairs share a column.
+**Part 1**:  **Squares** means what you would expect: sets of four coordinates, each containing a "#", where the top two share a row, and the bottom two share a row, and the left and right pairs share a column.
 
-In Part 2, the definition is enlarged to include _rotated_ **squares**.
+**Part 2**: The definition is enlarged to include _rotated_ **squares**.
 
 ### Approach
 
-For Part 2, we need to represent rotating a 2d vector through 90 degrees, in order to check whether each vertex of each potential square is included.
+For **Part 2**, we need to represent rotating a 2d vector through 90 degrees, in order to check whether each vertex of each potential square is included.
 
 (As long as we iterate through row by row, and then column by column, we will only count each potential square once, using its uppermost-then-leftmost corner as its "anchor" point).
 
@@ -81,19 +77,19 @@ For Part 2, we need to represent rotating a 2d vector through 90 degrees, in ord
 ...
 ```
 
-## --- Day 4: Perilous Pier ---
+##  Day 4: Perilous Pier 
 
 ### Problem
 
 We are given a list of instructions, each of which is a string consisting of elements of "roygbv" (representing colors) or "?" (representing any possible color).
 
-We want to find (Part 1), for each instruction, the shortest string that, when repeated, will reproduce the instruction.
+**Part 1**: Find, for each instruction, the shortest string that, when repeated, will reproduce the instruction.
 
-For Part 2, we simply concatenate all the instructions into a single long instruction.
+**Part 2**: Concatenate all the instructions into a single long instruction.
 
 ### Approach
 
-We solve with this modular arithemetic. We iterate through possible candidate solution lengths, n, until we hit the winner; for each one, we test each known character in the target string against all other characters at position equivalent modulo n to that character. This lets us discard invalid candidates.
+We solve with this modular arithemetic. We iterate through possible candidate solution lengths, `n`, until we hit the winner; for each one, we test each known character in the target string against all other characters at position equivalent `modulo n` to that character. This lets us discard invalid candidates.
 
 ### Sample Input
 
@@ -106,7 +102,7 @@ v?
 ...
 ```
 
-## --- Day 5: Rhythmic Factory ---
+##  Day 5: Rhythmic Factory 
 
 ### Problem
 
@@ -114,27 +110,29 @@ We are given instructions for a "microwave" (a register plus a set of action but
 
 We can press single digit buttons, and operators to multiply or divide by a given number, replace all instances of a digit with a given number, to press "backspace", and to replace a number with its octal representation.
 
-Our task is to find how many numbers can be reached within (part 1) 3 button presses, and (part 2) unlimited button presses.
+**Part 1**: Determine how many numbers can be reached after 3 actions.
+
+**Part 2**: Determine how many numbers can be reached after indefinite actions.
 
 ### Approach
 
 We keep track of a set of reachable numbers, and for each iteration, press each button for each reachable number, to achieve a new set of reachable numbers. We repeat until no number numbers are added to the set.
 
-## --- Day 6: Obscured Airfield ---
+##  Day 6: Obscured Airfield 
 
 ### Problem
 
 We are given a list of edges in a graph -- information about which nodes are connected to each other -- and we are told that this graph represents a square grid.
 
-For Part 1, we need to find the node at the exact center of the square.
+**Part 1**: Find the node at the exact center of the square.
 
-For Part 2, we are given the absolute positions of several (3) nodes in the grid, and we need to determine the absolute position of a target node.
+**Part 2**: Given the absolute positions of several (three) nodes in the grid, determine the absolute position of a target node.
 
 ### Approach
 
-For Part 1, a somewhat silly approach works: strip away the outer edges of the grid, one by one, until you're left with a single node. At each stage, use the fact that nodes on the boundary (outer edge) of the grid will only have 2 or 3 connections, rather than 4.
+For **Part 1**, a somewhat silly approach works: strip away the outer edges of the grid, one by one, until you're left with a single node. At each stage, use the fact that nodes on the boundary (outer edge) of the grid will only have 2 or 3 connections, rather than 4.
 
-For Part 2, We use an approach called [WTF IS IT CALLED???]. Unfortunately (and probably intentionally) the naive application of the approach fails.
+For **Part 2**, We use an approach called [WTF IS IT CALLED???]. Unfortunately (and probably intentionally) the naive application of the approach fails.
 
 ### Sample Input
 
@@ -149,7 +147,7 @@ For Part 2, We use an approach called [WTF IS IT CALLED???]. Unfortunately (and 
 ...
 ```
 
-## --- Day 7: Lava Flows ---
+##  Day 7: Lava Flows 
 
 ### Problem
 
@@ -173,15 +171,13 @@ FNN is between NCTNRC and JQDKHN
 ...
 ```
 
-
-## --- Day 8: Word Pass ---
+##  Day 8: Word Pass 
 
 ### Problem
 
 ### Approach
 
-
-## --- Day 9: Peaceful Parlor ---
+##  Day 9: Peaceful Parlor 
 
 ### Problem
 
@@ -198,7 +194,7 @@ L..7..
 ...#..
 ```
 
-## --- Day 10: Icy Expanse ---
+##  Day 10: Icy Expanse 
 
 ### Problem
 
@@ -218,8 +214,7 @@ L..7..
 ...
 ```
 
-
-## --- Day 11: Sprawling Warehouse ---
+##  Day 11: Sprawling Warehouse 
 
 ### Problem
 
@@ -237,9 +232,7 @@ acc = acc + -2 if acc > 3661
 ...
 ```
 
-
-
-## --- Day 12: Unfathomable Workshop ---
+##  Day 12: Unfathomable Workshop 
 
 ### Problem
 
@@ -263,5 +256,3 @@ ttt29
 ##.##
 ...
 ```
-
-
