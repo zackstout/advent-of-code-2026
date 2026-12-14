@@ -8,9 +8,6 @@ All of my solutions (and written reflections below) are hand-crafted, without th
 
 ## --- Day 1: Dusty Shed ---
 
-- [x] Part 1
-- [x] Part 2
-
 ### Problem
 
 We are given a list of numeric IDs and are tasked with finding (part one) the three most, and (part two) the three least, commonly-listed elements.
@@ -34,8 +31,6 @@ Not much to see here. We apply a frequency count to the list and voila.
 
 ## --- Day 2: Fulminating Farmland ---
 
-- [x] Part 1
-- [x] Part 2
 
 ### Problem
 
@@ -59,8 +54,6 @@ ooybrovvorvbvrvbobbybov...
 
 ## --- Day 3: Foggy Forest ---
 
-- [x] Part 1
-- [x] Part 2
 
 ### Problem
 
@@ -90,9 +83,6 @@ For Part 2, we need to represent rotating a 2d vector through 90 degrees, in ord
 
 ## --- Day 4: Perilous Pier ---
 
-- [x] Part 1
-- [x] Part 2
-
 ### Problem
 
 We are given a list of instructions, each of which is a string consisting of elements of "roygbv" (representing colors) or "?" (representing any possible color).
@@ -118,9 +108,6 @@ v?
 
 ## --- Day 5: Rhythmic Factory ---
 
-- [x] Part 1
-- [x] Part 2
-
 ### Problem
 
 We are given instructions for a "microwave" (a register plus a set of action buttons that operates on that register value) that we need to simulate.
@@ -134,9 +121,6 @@ Our task is to find how many numbers can be reached within (part 1) 3 button pre
 We keep track of a set of reachable numbers, and for each iteration, press each button for each reachable number, to achieve a new set of reachable numbers. We repeat until no number numbers are added to the set.
 
 ## --- Day 6: Obscured Airfield ---
-
-- [x] Part 1
-- [x] Part 2
 
 ### Problem
 
@@ -189,8 +173,6 @@ FNN is between NCTNRC and JQDKHN
 ...
 ```
 
-- [x] Part 1
-- [ ] Part 2
 
 ## --- Day 8: Word Pass ---
 
@@ -198,8 +180,6 @@ FNN is between NCTNRC and JQDKHN
 
 ### Approach
 
-- [x] Part 1
-- [ ] Part 2
 
 ## --- Day 9: Peaceful Parlor ---
 
@@ -217,9 +197,6 @@ L..7..
 ......
 ...#..
 ```
-
-- [x] Part 1
-- [ ] Part 2
 
 ## --- Day 10: Icy Expanse ---
 
@@ -241,8 +218,6 @@ L..7..
 ...
 ```
 
-- [x] Part 1
-- [x] Part 2
 
 ## --- Day 11: Sprawling Warehouse ---
 
@@ -262,8 +237,7 @@ acc = acc + -2 if acc > 3661
 ...
 ```
 
-- [x] Part 1
-- [ ] Part 2
+
 
 ## --- Day 12: Unfathomable Workshop ---
 
@@ -290,18 +264,4 @@ ttt29
 ...
 ```
 
-- [ ] Part 1
-- [ ] Part 2
 
----
-
-## Extraneous Notes
-
-- [x] Day 2 is annoying colors problem
-- [x] Day 6 is coordinates (we have 3 known, must pin down the rest)
-- [ ] Day 7 is topological sort -- not really, more constraint propagation or system of equations (between, relative to, etc)
-- [ ] Day 8 is "crank the numbers up so simulation fails" -- hit on right idea, just finicky off by one stuff
-- [ ] Day 9 is completing the pipe circuit
-- [x] Day 10 is A\* to get all robots to shelters in broadcast mode
-- [ ] Day 11 is finding which elements of a simulated process end up in a specific value (use intervals)
-- [ ] Day 12 is wacky recursive grid
