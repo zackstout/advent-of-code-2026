@@ -13,7 +13,7 @@ Here are my solutions from previous years:
 - [2019](https://github.com/zackstout/aoc-2019)
 - [2018](https://github.com/zackstout/advent-of-code-2018)
 
---- 
+---
 
 ## Day 1: Dusty Shed
 
@@ -37,6 +37,8 @@ Not much to see here. We apply a frequency count to the list and voila.
 227
 ...
 ```
+
+---
 
 ## Day 2: Fulminating Farmland
 
@@ -63,6 +65,8 @@ Allow each instruction to be re-ordered, and we want to find the way of ordering
 ```text
 ooybrovvorvbvrvbobbybov...
 ```
+
+---
 
 ## Day 3: Foggy Forest
 
@@ -96,6 +100,8 @@ For **Part 2**, we need to represent rotating a 2d vector through 90 degrees, in
 ...
 ```
 
+---
+
 ## Day 4: Perilous Pier
 
 ### Problem
@@ -125,6 +131,8 @@ v?
 ...
 ```
 
+---
+
 ## Day 5: Rhythmic Factory
 
 ### Problem
@@ -150,6 +158,8 @@ We keep track of a set of reachable numbers, and for each iteration, press each 
 ```text
 [9] [*9] [/2] [1->9] [oct] [bksp]
 ```
+
+---
 
 ## Day 6: Obscured Airfield
 
@@ -184,6 +194,8 @@ For **Part 2**, We use an approach called [WTF IS IT CALLED???]. Unfortunately (
 ...
 ```
 
+---
+
 ## Day 7: Lava Flows
 
 ### Problem
@@ -207,6 +219,8 @@ MR is -97,+166 from RBBMKT
 FNN is between NCTNRC and JQDKHN
 ...
 ```
+
+---
 
 ## Day 8: Word Pass
 
@@ -242,6 +256,8 @@ Password start: 60
 Password length: 8
 ```
 
+---
+
 ## Day 9: Peaceful Parlor
 
 ### Problem
@@ -270,6 +286,8 @@ L..7..
 ......
 ...#..
 ```
+
+---
 
 ## Day 10: Icy Expanse
 
@@ -313,6 +331,8 @@ We can improve speed by updating the heuristic to use a pre-computed map of dist
 ...
 ```
 
+---
+
 ## Day 11: Sprawling Warehouse
 
 ### Problem
@@ -346,6 +366,8 @@ acc = acc + -197
 acc = acc + -2 if acc > 3661
 ...
 ```
+
+---
 
 ## Day 12: Unfathomable Workshop
 
