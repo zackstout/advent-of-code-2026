@@ -33,9 +33,11 @@ Not much to see here. We apply a frequency count to the list and voila.
 
 We are given a list of instructions (characters from "roygbv") to a robot who moves through an endlessly-repeating string of "roygbv". Each instruction causes it to move to the next available character of that type in the repeating pattern.
 
-**Part 1**: Determine how far the robot travels after executing a given list of instructions.
+#### Part 1
+Determine how far the robot travels after executing a given list of instructions.
 
-**Part 2**: Allow each instruction to be re-ordered, and we want to find the way of ordering them so as to maximize the distance travelled.
+#### Part 2
+Allow each instruction to be re-ordered, and we want to find the way of ordering them so as to maximize the distance travelled.
 
 ### Approach
 
@@ -55,9 +57,11 @@ ooybrovvorvbvrvbobbybov...
 
 We are given a list of square grids, each consisting of "." and "#" elements. We are tasked with counting the number of **squares** in each grid.
 
-**Part 1**:  **Squares** means what you would expect: sets of four coordinates, each containing a "#", where the top two share a row, and the bottom two share a row, and the left and right pairs share a column.
+#### Part 1
+ **Squares** means what you would expect: sets of four coordinates, each containing a "#", where the top two share a row, and the bottom two share a row, and the left and right pairs share a column.
 
-**Part 2**: The definition is enlarged to include _rotated_ **squares**.
+#### Part 2
+The definition is enlarged to include _rotated_ **squares**.
 
 ### Approach
 
@@ -83,9 +87,11 @@ For **Part 2**, we need to represent rotating a 2d vector through 90 degrees, in
 
 We are given a list of instructions, each of which is a string consisting of elements of "roygbv" (representing colors) or "?" (representing any possible color).
 
-**Part 1**: Find, for each instruction, the shortest string that, when repeated, will reproduce the instruction.
+#### Part 1
+Find, for each instruction, the shortest string that, when repeated, will reproduce the instruction.
 
-**Part 2**: Concatenate all the instructions into a single long instruction.
+#### Part 2
+Concatenate all the instructions into a single long instruction.
 
 ### Approach
 
@@ -110,9 +116,11 @@ We are given instructions for a "microwave" (a register plus a set of action but
 
 We can press single digit buttons, and operators to multiply or divide by a given number, replace all instances of a digit with a given number, to press "backspace", and to replace a number with its octal representation.
 
-**Part 1**: Determine how many numbers can be reached after 3 actions.
+#### Part 1
+Determine how many numbers can be reached after 3 actions.
 
-**Part 2**: Determine how many numbers can be reached after indefinite actions.
+#### Part 2
+Determine how many numbers can be reached after indefinite actions.
 
 ### Approach
 
@@ -124,9 +132,11 @@ We keep track of a set of reachable numbers, and for each iteration, press each 
 
 We are given a list of edges in a graph -- information about which nodes are connected to each other -- and we are told that this graph represents a square grid.
 
-**Part 1**: Find the node at the exact center of the square.
+#### Part 1
+Find the node at the exact center of the square.
 
-**Part 2**: Given the absolute positions of several (three) nodes in the grid, determine the absolute position of a target node.
+#### Part 2
+Given the absolute positions of several (three) nodes in the grid, determine the absolute position of a target node.
 
 ### Approach
 
@@ -177,9 +187,11 @@ FNN is between NCTNRC and JQDKHN
 
 Given a seed string, and a target password start index and length, use an algorithm to extend the string until the password is reachable.
 
-**Part 1**: Find the target password.
+#### Part 1
+Find the target password.
 
-**Part 2**: Add `100000000000000` to the password start value.
+#### Part 2
+Add `100000000000000` to the password start value.
 
 ### Approach
 
@@ -204,9 +216,11 @@ Password length: 8
 
 We are given a grid representing a partial blueprint of a pipe system.
 
-**Part 1**: Determine all the cells in the grid whose entries are fully determined by existing cells.
+#### Part 1
+Determine all the cells in the grid whose entries are fully determined by existing cells.
 
-**Part 2**: Complete the grid, using the knowledge that the pipes must create a single complete loop or circuit.
+#### Part 2
+Complete the grid, using the knowledge that the pipes must create a single complete loop or circuit.
 
 
 ### Approach
@@ -229,9 +243,11 @@ L..7..
 
 We are given a grid that represents a series of walls, empty hallways, robots, and destination shelters. 
 
-**Part 1**: We need to determine the minimum number of steps required to move each robot within each grid into its designated shelter.
+#### Part 1
+We need to determine the minimum number of steps required to move each robot within each grid into its designated shelter.
 
-**Part 2**: We need to do the same, but with the additional constraint that all robots within a grid are "yoked" to each other, so that each "move instruction" causes each robot to move, if it can.
+#### Part 2
+We need to do the same, but with the additional constraint that all robots within a grid are "yoked" to each other, so that each "move instruction" causes each robot to move, if it can.
 
 
 ### Approach
@@ -268,9 +284,11 @@ We can improve speed by updating the heuristic to use a pre-computed map of dist
 
 We are given a list of instructions (a program) that apply to a register value. 
 
-**Part 1**: Initialize the register to a specific value and simulate the program.
+#### Part 1
+Initialize the register to a specific value and simulate the program.
 
-**Part 2**: Determine how many initial seed values produce a specific value when run through the program.
+#### Part 2
+Determine how many initial seed values produce a specific value when run through the program.
 
 ### Approach
 
