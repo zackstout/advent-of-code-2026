@@ -1,6 +1,13 @@
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import path from 'node:path'
 
-const rawInput = readFileSync('./input.txt', 'utf8')
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+const rawInput = readFileSync(path.join(__dirname, 'input.txt'), 'utf-8')
+
+const DAY = '12'
+const PART = '2'
 
 const parseInput = (rawInput: string) => {
   return rawInput
@@ -14,6 +21,7 @@ const solve = (input: string) => {
   return parsedInput
 }
 
+console.log(`Day ${DAY} - Part ${PART}`)
 console.time('solve')
 console.log(solve(rawInput))
 console.timeEnd('solve')

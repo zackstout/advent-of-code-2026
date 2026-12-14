@@ -21,10 +21,6 @@ Here are my solutions from previous years:
 
 We are given a list of numeric IDs and are tasked with finding (**Part 1**) the three most, and (**Part 2**) the three least, commonly-listed elements.
 
-### Approach
-
-Not much to see here. We apply a frequency count to the list and voila.
-
 ### Sample Input
 
 ```text
@@ -37,6 +33,10 @@ Not much to see here. We apply a frequency count to the list and voila.
 227
 ...
 ```
+
+### Approach
+
+Not much to see here. We apply a frequency count to the list and voila.
 
 ---
 
@@ -54,17 +54,17 @@ Determine how far the robot travels after executing a given list of instructions
 
 Allow each instruction to be re-ordered, and we want to find the way of ordering them so as to maximize the distance travelled.
 
-### Approach
-
-**Part 1** is a simple simulation.
-
-**Part 2** amounts to a mildly ugly arithmetic problem.
-
 ### Sample Input
 
 ```text
 ooybrovvorvbvrvbobbybov...
 ```
+
+### Approach
+
+**Part 1** is a simple simulation.
+
+**Part 2** amounts to a mildly ugly arithmetic problem.
 
 ---
 
@@ -82,12 +82,6 @@ We are given a list of square grids, each consisting of "." and "#" elements. We
 
 The definition is enlarged to include _rotated_ **squares**.
 
-### Approach
-
-For **Part 2**, we need to represent rotating a 2d vector through 90 degrees, in order to check whether each vertex of each potential square is included.
-
-(As long as we iterate through row by row, and then column by column, we will only count each potential square once, using its uppermost-then-leftmost corner as its "anchor" point).
-
 ### Sample Input
 
 ```text
@@ -99,6 +93,12 @@ For **Part 2**, we need to represent rotating a 2d vector through 90 degrees, in
 
 ...
 ```
+
+### Approach
+
+For **Part 2**, we need to represent rotating a 2d vector through 90 degrees, in order to check whether each vertex of each potential square is included.
+
+(As long as we iterate through row by row, and then column by column, we will only count each potential square once, using its uppermost-then-leftmost corner as its "anchor" point).
 
 ---
 
@@ -116,10 +116,6 @@ Find, for each instruction, the shortest string that, when repeated, will reprod
 
 Concatenate all the instructions into a single long instruction.
 
-### Approach
-
-We solve this with modular arithemetic. We iterate through possible candidate solution lengths, `n`, until we hit the winner; for each one, we test each known character in the target string against all other characters at position equivalent `modulo n` to that character's position. This lets us discard invalid candidates.
-
 ### Sample Input
 
 ```text
@@ -130,6 +126,10 @@ v?
 ?yv
 ...
 ```
+
+### Approach
+
+We solve this with modular arithemetic. We iterate through possible candidate solution lengths, `n`, until we hit the winner; for each one, we test each known character in the target string against all other characters at position equivalent `modulo n` to that character's position. This lets us discard invalid candidates.
 
 ---
 
@@ -149,15 +149,15 @@ Determine how many numbers can be reached after 3 actions.
 
 Determine how many numbers can be reached after unlimited actions.
 
-### Approach
-
-We keep track of a set of reachable numbers, and for each iteration, press each button for each reachable number, to achieve a new set of reachable numbers. We repeat until no number numbers are added to the set.
-
 ### Sample Input
 
 ```text
 [9] [*9] [/2] [1->9] [oct] [bksp]
 ```
+
+### Approach
+
+We keep track of a set of reachable numbers, and for each iteration, press each button for each reachable number, to achieve a new set of reachable numbers. We repeat until no number numbers are added to the set.
 
 ---
 
@@ -175,12 +175,6 @@ Find the node at the exact center of the square.
 
 Given the absolute positions of several (three) nodes in the grid, determine the absolute position of a target node.
 
-### Approach
-
-For **Part 1**, a somewhat silly approach works: strip away the outer edges of the grid, one by one, until you're left with a single node. At each stage, use the fact that nodes on the boundary (outer edge) of the grid will only have 2 or 3 connections, rather than 4.
-
-For **Part 2**, We use an approach called [WTF IS IT CALLED???]. Unfortunately (and probably intentionally) the naive application of the approach fails.
-
 ### Sample Input
 
 ```text
@@ -194,6 +188,12 @@ For **Part 2**, We use an approach called [WTF IS IT CALLED???]. Unfortunately (
 ...
 ```
 
+### Approach
+
+For **Part 1**, a somewhat silly approach works: strip away the outer edges of the grid, one by one, until you're left with a single node. At each stage, use the fact that nodes on the boundary (outer edge) of the grid will only have 2 or 3 connections, rather than 4.
+
+For **Part 2**, We use an approach called [WTF IS IT CALLED???]. Unfortunately (and probably intentionally) the naive application of the approach fails.
+
 ---
 
 ## Day 7: Lava Flows
@@ -201,12 +201,6 @@ For **Part 2**, We use an approach called [WTF IS IT CALLED???]. Unfortunately (
 ### Problem
 
 We are given a list of information about the locations of different nodes -- where they are absolutely, where they are relative to another node, and which nodes are exactly between one another -- and we must find the location of a given target node. It's a treasure map, essentially.
-
-### Approach
-
-For **Part 1**, a naive DFS approach works: ask where the target is, and for any information that requires nodes whose absolute coordinates are not yet known, resolve that node's information, and so on, until the target position is resolved.
-
-For **Part 2**, this approach fails: the new target is not reachable by this naive method. We instead treat the list of information about locations as a linear system of equations, and use Gaussian elimination to reach a solution.
 
 ### Sample Input
 
@@ -219,6 +213,14 @@ MR is -97,+166 from RBBMKT
 FNN is between NCTNRC and JQDKHN
 ...
 ```
+
+### Approach
+
+For **Part 1**, a naive DFS approach works: ask where the target is, and for any information that requires nodes whose absolute coordinates are not yet known, resolve that node's information, and so on, until the target position is resolved.
+
+For **Part 2**, this approach fails: the new target is not reachable by this naive method. We instead treat the list of information about locations as a linear system of equations, and use Gaussian elimination to reach a solution.
+
+NOT YET COMPLETE.
 
 ---
 
@@ -238,6 +240,14 @@ Find the target password.
 
 Add `100000000000000` to the password start value, and then find the target password.
 
+### Sample Input
+
+```text
+Seed: abcde
+Password start: 60
+Password length: 8
+```
+
 ### Approach
 
 **Part 1** is a simple simulation.
@@ -248,13 +258,7 @@ Now, we must exploit the fact that each character at the target password's desig
 
 Careful arithmetic and handling of boundary conditions is required here.
 
-### Sample Input
-
-```text
-Seed: abcde
-Password start: 60
-Password length: 8
-```
+NOT YET COMPLETE.
 
 ---
 
@@ -272,10 +276,6 @@ Determine all the cells in the grid whose entries are fully determined by existi
 
 Complete the grid, using the knowledge that the pipes must create a single complete loop or circuit.
 
-### Approach
-
-**Part 1** is fairly straightforward, once you've handled the input parsing and multiple conditions.
-
 ### Sample Input
 
 ```text
@@ -286,6 +286,12 @@ L..7..
 ......
 ...#..
 ```
+
+### Approach
+
+**Part 1** is fairly straightforward, once you've handled the input parsing and multiple conditions.
+
+NOT YET COMPLETE.
 
 ---
 
@@ -303,20 +309,6 @@ Determine the minimum number of steps required to move each robot within each gr
 
 Do the same, but with the additional constraint that all robots within a grid are "yoked" to each other, so that each "move instruction" causes each robot to move, if it can.
 
-### Approach
-
-At first, this seems difficult, like we may need to account for robots' paths intersecting and blocking each other.
-
-But when you inspect the input, it turns out that each robot is "confined" within a walled-off space, within its grid, so it will never interfere with other robots.
-
-For **Part 1**, a simple BFS works great, applied to each robot in each grid: find that shortest path!
-
-For **Part 2**, we need to implement A\* (an improvement on BFS that includes a heuristic function) to get a reasonably fast solution. We represent the current state as the combination of the positions of each robot in the grid.
-
-### Note
-
-We can improve speed by updating the heuristic to use a pre-computed map of distance of each cell from destination (rather than just max Manhattan distance).
-
 ### Sample Input
 
 ```text
@@ -330,6 +322,20 @@ We can improve speed by updating the heuristic to use a pre-computed map of dist
 
 ...
 ```
+
+### Approach
+
+At first, this seems difficult, like we may need to account for robots' paths intersecting and blocking each other.
+
+But when you inspect the input, it turns out that each robot is "confined" within a walled-off space, within its grid, so it will never interfere with other robots.
+
+For **Part 1**, a simple BFS works great, applied to each robot in each grid: find that shortest path!
+
+For **Part 2**, we need to implement A\* (an improvement on BFS that includes a heuristic function) to get a reasonably fast solution. We represent the current state as the combination of the positions of each robot in the grid.
+
+### Note
+
+We can improve speed by updating the heuristic to use a pre-computed map of distance of each cell from destination (rather than just max Manhattan distance).
 
 ---
 
@@ -347,14 +353,6 @@ Initialize the register to a specific value and simulate the program.
 
 Determine how many initial seed values produce a specific value when run through the program.
 
-### Approach
-
-**Part 1** is a simple simulation.
-
-**Part 2** requires "reverse-engineering" the program, not dissimilar from the approach required in Day 8.
-
-In this case, we need to exploit the fact that we can "invert" intervals almost as simply as we can invert individual points. This allows us to compress information and traverse the enormous possibility space (of all 64-bit integers...yikes).
-
 ### Sample Input
 
 ```text
@@ -367,13 +365,21 @@ acc = acc + -2 if acc > 3661
 ...
 ```
 
+### Approach
+
+**Part 1** is a simple simulation.
+
+**Part 2** requires "reverse-engineering" the program, not dissimilar from the approach required in Day 8.
+
+In this case, we need to exploit the fact that we can "invert" intervals almost as simply as we can invert individual points. This allows us to compress information and traverse the enormous possibility space (of all 64-bit integers...yikes).
+
+NOT YET COMPLETE.
+
 ---
 
 ## Day 12: Unfathomable Workshop
 
 ### Problem
-
-### Approach
 
 ### Sample Input
 
@@ -393,3 +399,7 @@ ttt29
 ##.##
 ...
 ```
+
+### Approach
+
+NOT YET COMPLETE.
