@@ -6,6 +6,9 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const rawInput = readFileSync(path.join(__dirname, 'input.txt'), 'utf-8')
 
+const DAY = '01'
+const PART = '1'
+
 const parseInput = (rawInput: string) => {
   return rawInput.split('\n').map(Number)
 }
@@ -55,6 +58,7 @@ const rawTest = `57
 43
 76`
 
+console.log(`Day ${DAY} - Part ${PART}`)
 console.time('solve')
 console.log(solve(rawInput))
 console.timeEnd('solve')

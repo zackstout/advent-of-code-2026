@@ -10,16 +10,29 @@ const DAY = '02'
 const PART = '1'
 
 const parseInput = (rawInput: string) => {
-  return rawInput
+  return rawInput.split('')
 }
 
 const solve = (input: string) => {
-  const parsedInput = parseInput(input)
+  const program = parseInput(input)
 
-  // TODO: Implement solution
-
-  return parsedInput
+  // Determine total distance traveled through roygbv, starting at r
+  const colors = 'roygbv'.split('')
+  let distance = 0
+  let position = 0
+  program.forEach(color => {
+    const idx = colors.indexOf(color)
+    const dist = (idx - position + 6) % 6
+    distance += dist
+    if (dist === 0) distance += 6
+    // Oops, need to add dist, not idx
+    position += dist
+    position = position % 6
+  })
+  return distance
 }
+
+const test = 'vbgyor' // should give 30
 
 console.log(`Day ${DAY} - Part ${PART}`)
 console.time('solve')

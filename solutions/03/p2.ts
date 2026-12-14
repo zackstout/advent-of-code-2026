@@ -10,16 +10,52 @@ const DAY = '03'
 const PART = '2'
 
 const parseInput = (rawInput: string) => {
-  return rawInput
+  return rawInput.split('\n').map(x => x.split(''))
 }
 
+// Count the number of ROTATED squares present in the grid
 const solve = (input: string) => {
-  const parsedInput = parseInput(input)
+  const grid = parseInput(input)
 
-  // TODO: Implement solution
+ const R = grid.length
+  const C = grid[0].length
+  let total = 0
+  for (let r1 = 0; r1 < R; r1++) {
+    for (let c1 = 0; c1 < C; c1++) {
+      if (grid[r1][c1] === '.') continue
+      if (c1 === C - 1) continue
+      for (let r2 = r1; r2 < R; r2++) {
+        for (let c2 = c1 + 1; c2 < C; c2++) {
+          if (grid[r2][c2] === '.') continue
+          // Now we have a pair of "#"s, so find their difference vector:
+          const distance = { r: r2 - r1, c: c2 - c1 }
 
-  return parsedInput
+          // "Rotate" the distance vector twice to get third and fourth points:
+          const p2 = { r: r2, c: c2 }
+          const p3 = { r: p2.r + distance.c, c: p2.c - distance.r }
+          const p4 = { r: p3.r - distance.r, c: p3.c - distance.c }
+          if (grid[p3.r]?.[p3.c] === '#' && grid[p4.r]?.[p4.c] === '#') {
+            total++
+          }
+        }
+      }
+    }
+  }
+  return total
+
 }
+
+const testRaw = `#...#
+.....
+..#.#
+.....
+#.#.#`
+
+const testRaw2 = `#####
+#####
+#####
+#####
+#####`
 
 console.log(`Day ${DAY} - Part ${PART}`)
 console.time('solve')
