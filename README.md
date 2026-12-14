@@ -4,6 +4,15 @@
 
 All of my solutions (and written reflections below) are hand-crafted, without the use of AI-generative tools. However, I do sometimes use these tools to help me understand unfamiliar algorithms.
 
+Here are my solutions from previous years:
+
+- [2025](https://github.com/zackstout/aoc-2025)
+- [2024](https://github.com/zackstout/advent-of-code-2024)
+- [2023](https://github.com/zackstout/aoc-2023)
+- [2022](https://github.com/zackstout/Advent-of-Code-2022)
+- [2019](https://github.com/zackstout/aoc-2019)
+- [2018](https://github.com/zackstout/advent-of-code-2018)
+
 ## Day 1: Dusty Shed
 
 ### Problem
