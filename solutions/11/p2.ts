@@ -18,7 +18,7 @@ const solve = (input: string) => {
 
   // TODO: Implement solution
 
-  return parsedInput
+  return 0
 }
 
 console.log(`Day ${DAY} - Part ${PART}`)

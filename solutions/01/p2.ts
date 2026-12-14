@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import { getFreqs } from '../utils'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -11,14 +12,6 @@ const PART = '2'
 
 const parseInput = (rawInput: string) => {
   return rawInput.split('\n').map(Number)
-}
-
-const getFreqs = (list: any[]) => {
-  const freqs = new Map<any, number>()
-  list.forEach(n => {
-    freqs.set(n, (freqs.get(n) || 0) + 1)
-  })
-  return freqs
 }
 
 const solve = (input: string) => {

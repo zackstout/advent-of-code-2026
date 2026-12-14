@@ -1,27 +1,42 @@
-import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-import path from 'node:path'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const rawInput = readFileSync(path.join(__dirname, 'input.txt'), 'utf-8')
+import { realOps } from './utils'
 
 const DAY = '05'
 const PART = '2'
 
-const parseInput = (rawInput: string) => {
-  return rawInput
-}
+const solve = () => {
+  const allowedBtns = realOps
+  const seed = '0'
 
-const solve = (input: string) => {
-  const parsedInput = parseInput(input)
+  let seeds = [seed]
+  let newSeeds = new Set<string>()
 
-  // TODO: Implement solution
+  let count = 0
 
-  return parsedInput
+  while (true) {
+    count++
+    newSeeds = new Set<string>()
+    for (const seed of seeds) {
+      for (const [name, fn] of Object.entries(allowedBtns)) {
+        const val = Number(fn(seed))
+        if (val.toString().length > 4) {
+          continue
+        }
+        newSeeds.add(val.toString())
+      }
+    }
+
+    // Sweet, this is all we need
+    if (newSeeds.size === seeds.length || count > 100) {
+      break
+    }
+
+    seeds = [...newSeeds]
+  }
+
+  return seeds.reduce((a, v) => a + Number(v), 0)
 }
 
 console.log(`Day ${DAY} - Part ${PART}`)
 console.time('solve')
-console.log(solve(rawInput))
+console.log(solve())
 console.timeEnd('solve')

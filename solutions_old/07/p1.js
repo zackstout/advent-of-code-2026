@@ -31,6 +31,8 @@ const solve = raw => {
     }
   })
 
+  return lookup
+
   const target = 'SHOVEL'
 
   // Create the priority ordering
