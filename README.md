@@ -33,9 +33,9 @@ Not much to see here. We apply a frequency count to the list and voila.
 
 We are given a list of instructions (characters from "roygbv") to a robot who moves through an endlessly-repeating string of "roygbv". Each instruction causes it to move to the next available character of that type in the repeating pattern.
 
-**Part 1**: determine how far the robot travels after executing a given list of instructions.
+**Part 1**: Determine how far the robot travels after executing a given list of instructions.
 
-**Part 2**: allow each instruction to be re-ordered, and we want to find the way of ordering them so as to maximize the distance travelled.
+**Part 2**: Allow each instruction to be re-ordered, and we want to find the way of ordering them so as to maximize the distance travelled.
 
 ### Approach
 
@@ -155,9 +155,9 @@ We are given a list of information about the locations of different nodes -- whe
 
 ### Approach
 
-For part 1, a naive DFS approach works: ask where the target is, and for any information that requires nodes whose absolute coordinates are not yet known, resolve that node's information, and so on, until the target position is resolved.
+For **Part 1**, a naive DFS approach works: ask where the target is, and for any information that requires nodes whose absolute coordinates are not yet known, resolve that node's information, and so on, until the target position is resolved.
 
-For part 2, this approach fails: the new target is not reachable by this naive method. We instead treat the list of information about locations as a linear system of equations, and use Gaussian elimination to reach a solution.
+For **Part 2**, this approach fails: the new target is not reachable by this naive method. We instead treat the list of information about locations as a linear system of equations, and use Gaussian elimination to reach a solution.
 
 ### Sample Input
 
@@ -175,11 +175,39 @@ FNN is between NCTNRC and JQDKHN
 
 ### Problem
 
+Given a seed string, and a target password start index and length, use an algorithm to extend the string until the password is reachable.
+
+**Part 1**: Find the target password.
+
+**Part 2**: Add `100000000000000` to the password start value.
+
 ### Approach
+
+A classic Advent of Code wrinkle: simple simulation fails in **Part 2** because the number is cranked up ludicrously high. 
+
+Now, we must exploit the fact that each character at the target password's designated position can be "inverted", step by step, backwards through the initial algorithm, until we arrive somewhere within the initial seed string.
+
+Careful arithmetic and handling of boundary conditions is required here.
+
+### Sample Input
+
+```text
+Seed: abcde
+Password start: 60
+Password length: 8
+```
 
 ##  Day 9: Peaceful Parlor 
 
 ### Problem
+
+
+We are given a grid representing a partial blueprint of a pipe system.
+
+**Part 1**: Determine all the cells in the grid whose entries are fully determined by existing cells.
+
+**Part 2**: Complete the grid, using the knowledge that the pipes must create a single complete loop or circuit.
+
 
 ### Approach
 
@@ -196,9 +224,29 @@ L..7..
 
 ##  Day 10: Icy Expanse 
 
+
 ### Problem
 
+We are given a grid that represents a series of walls, empty hallways, robots, and destination shelters. 
+
+**Part 1**: We need to determine the minimum number of steps required to move each robot within each grid into its designated shelter.
+
+**Part 2**: We need to do the same, but with the additional constraint that all robots within a grid are "yoked" to each other, so that each "move instruction" causes each robot to move, if it can.
+
+
 ### Approach
+
+At first, this seems difficult, like we may need to account for robots' paths intersecting and blocking each other. 
+
+But when you inspect the input, it turns out that each robot is "confined" within a walled-off space, within its grid, so it will never interfere with other robots.
+
+For **Part 1**, a simple BFS works great: find that shortest path!
+
+For **Part 2**, we need to implement A* (an improvement on BFS that includes a heuristic function) to get a reasonably fast solution.
+
+### Note
+
+We can improve speed by updating the heuristic to use a pre-computed map of distance of each cell from destination (rather than just max Manhattan distance).
 
 ### Sample Input
 
@@ -217,6 +265,12 @@ L..7..
 ##  Day 11: Sprawling Warehouse 
 
 ### Problem
+
+We are given a list of instructions (a program) that apply to a register value. 
+
+**Part 1**: Initialize the register to a specific value and simulate the program.
+
+**Part 2**: Determine how many initial seed values produce a specific value when run through the program.
 
 ### Approach
 
