@@ -13,6 +13,8 @@ Here are my solutions from previous years:
 - [2019](https://github.com/zackstout/aoc-2019)
 - [2018](https://github.com/zackstout/advent-of-code-2018)
 
+--- 
+
 ## Day 1: Dusty Shed
 
 ### Problem
