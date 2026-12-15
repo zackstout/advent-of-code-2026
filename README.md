@@ -192,7 +192,7 @@ Given the absolute positions of several (three) nodes in the grid, determine the
 
 For **Part 1**, a somewhat silly approach works: strip away the outer edges of the grid, one by one, until you're left with a single node. At each stage, use the fact that nodes on the boundary (outer edge) of the grid will only have 2 or 3 connections, rather than 4.
 
-For **Part 2**, We use an approach called [WTF IS IT CALLED???]. Unfortunately (and probably intentionally) the naive application of the approach fails.
+For **Part 2**, We use an approach called trilaterion. Unfortunately (and probably intentionally) the naive application of the approach fails (only using distances from the three given points). Instead, we need to use continuous trilateration to accumulate more known points before the target can be determined.
 
 ---
 
